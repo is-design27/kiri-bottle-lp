@@ -8,7 +8,8 @@ body { background: #F1F1EF; }
 /* 画像は幅100%・高さ自動、隙間なく積む。
    セクションの高さは画像の高さそのもの（transform はレイアウトに影響しない）。
    overflow: hidden で、拡大・パララックスではみ出した分を各セクション内で切り取る。 */
-.sec { position: relative; margin: 0; line-height: 0; overflow: hidden; }
+.sec { position: relative; margin: 0 0 56px; line-height: 0; overflow: hidden; }
+@media (min-width: 768px) { .sec { margin-bottom: 96px; } }
 .sec__in, .sec__px { position: relative; }
 .sec picture, .sec img { display: block; width: 100%; height: auto; }
 
