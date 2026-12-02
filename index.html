@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KIRI BOTTLE｜真空断熱ステンレスボトル 500ml</title>
   <meta name="description" content="朝入れたコーヒーを午後まで温かく。冷たい水は、夕方まで冷たいまま。毎日の「ちょうどいい」を持ち歩く真空断熱ボトル。">
+  <script>
+    /* JSが動き、かつ動きを減らす設定でない時だけ motion クラスを付ける。
+       CSS側の「隠す」指定はすべて .motion 配下なので、JS無効時は画像が常に見える。 */
+    (function (d) {
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (rm) return;
+      d.documentElement.className += ' motion';
+      /* 保険：script.js が読めなくても FV は必ず表示する */
+      setTimeout(function () {
+        var fv = d.querySelector('.sec--fv');
+        if (fv) fv.classList.add('is-in');
+      }, 2500);
+    })(document);
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -12,76 +26,96 @@
 <main class="lp">
 
   <section class="sec sec--fv">
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-fv.webp" width="1672" height="941">
-      <img src="img/sp-fv.webp" width="941" height="1672" fetchpriority="high" alt="温度まで、持ち歩こう。朝入れたコーヒーを午後まで温かく。冷たい水は、夕方まで冷たいまま。KIRI BOTTLE 500ml ¥4,980 送料無料">
-    </picture>
-    <a class="buy buy--fv" href="https://store.example.com/kiri-bottle" aria-label="ONLINE STOREで購入する"></a>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-fv.webp" width="1672" height="941">
+        <img src="img/sp-fv.webp" width="941" height="1672" fetchpriority="high" alt="温度まで、持ち歩こう。朝入れたコーヒーを午後まで温かく。冷たい水は、夕方まで冷たいまま。KIRI BOTTLE 500ml ¥4,980 送料無料">
+      </picture>
+      <a class="buy buy--fv" href="https://store.example.com/kiri-bottle" aria-label="ONLINE STOREで購入する"></a>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-benefit.webp" width="1672" height="941">
-      <img src="img/sp-benefit.webp" width="941" height="1672" loading="lazy" alt="朝から夜まで、飲み頃がつづく。真空二重構造で温度を長時間キープ。HOT 6時間・COLD 12時間">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-benefit.webp" width="1672" height="941">
+        <img src="img/sp-benefit.webp" width="941" height="1672" loading="lazy" alt="朝から夜まで、飲み頃がつづく。真空二重構造で温度を長時間キープ。HOT 6時間・COLD 12時間">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-feature.webp" width="1672" height="941">
-      <img src="img/sp-feature.webp" width="941" height="1672" loading="lazy" alt="氷が、すっと入る（口径54mmワイドマウス）。バッグに入れても、漏れにくい（密閉設計）。毎日持つから、軽く（約260g）。">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-feature.webp" width="1672" height="941">
+        <img src="img/sp-feature.webp" width="941" height="1672" loading="lazy" alt="氷が、すっと入る（口径54mmワイドマウス）。バッグに入れても、漏れにくい（密閉設計）。毎日持つから、軽く（約260g）。">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-visual.webp" width="1672" height="941">
-      <img src="img/sp-visual.webp" width="941" height="1672" loading="lazy" alt="DESK 仕事中のコーヒーに。OUTDOOR 休日のアウトドアに。GYM トレーニングのお供に。TRAVEL 旅行にも。">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-visual.webp" width="1672" height="941">
+        <img src="img/sp-visual.webp" width="941" height="1672" loading="lazy" alt="DESK 仕事中のコーヒーに。OUTDOOR 休日のアウトドアに。GYM トレーニングのお供に。TRAVEL 旅行にも。">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-design.webp" width="1672" height="941">
-      <img src="img/sp-design.webp" width="941" height="1672" loading="lazy" alt="道具ではなく、暮らしの一部になるデザイン。凹凸や装飾をなくしたミニマルな形状の500mlサイズ。">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-design.webp" width="1672" height="941">
+        <img src="img/sp-design.webp" width="941" height="1672" loading="lazy" alt="道具ではなく、暮らしの一部になるデザイン。凹凸や装飾をなくしたミニマルな形状の500mlサイズ。">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-color.webp" width="1672" height="941">
-      <img src="img/sp-color.webp" width="941" height="1672" loading="lazy" alt="4 COLORS：SAND BEIGE、ASH BLACK、FOG WHITE、FOREST GREEN">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-color.webp" width="1672" height="941">
+        <img src="img/sp-color.webp" width="941" height="1672" loading="lazy" alt="4 COLORS：SAND BEIGE、ASH BLACK、FOG WHITE、FOREST GREEN">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-detail.webp" width="1672" height="941">
-      <img src="img/sp-detail.webp" width="941" height="1672" loading="lazy" alt="DETAIL：容量500ml、重量約260g、サイズφ70×H215mm、材質ステンレス鋼、保温効力6時間、保冷効力12時間">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-detail.webp" width="1672" height="941">
+        <img src="img/sp-detail.webp" width="941" height="1672" loading="lazy" alt="DETAIL：容量500ml、重量約260g、サイズφ70×H215mm、材質ステンレス鋼、保温効力6時間、保冷効力12時間">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-review.webp" width="1672" height="941">
-      <img src="img/sp-review.webp" width="941" height="1672" loading="lazy" alt="REVIEW 4.8 / 5.0「仕事用にちょうどいいサイズ感。」「パーツが少なくて洗いやすい。」「マットな質感がお気に入りです。」">
-    </picture>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-review.webp" width="1672" height="941">
+        <img src="img/sp-review.webp" width="941" height="1672" loading="lazy" alt="REVIEW 4.8 / 5.0「仕事用にちょうどいいサイズ感。」「パーツが少なくて洗いやすい。」「マットな質感がお気に入りです。」">
+      </picture>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-price.webp" width="1672" height="941">
-      <img src="img/sp-price.webp" width="941" height="1672" loading="lazy" alt="KIRI BOTTLE 500ml ¥4,980 送料無料 全4色">
-    </picture>
-    <a class="buy buy--price" href="https://store.example.com/kiri-bottle" aria-label="カラーを選んで購入する"></a>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-price.webp" width="1672" height="941">
+        <img src="img/sp-price.webp" width="941" height="1672" loading="lazy" alt="KIRI BOTTLE 500ml ¥4,980 送料無料 全4色">
+      </picture>
+      <a class="buy buy--price" href="https://store.example.com/kiri-bottle" aria-label="カラーを選んで購入する"></a>
+    </div></div>
   </section>
 
   <section class="sec" data-reveal>
-    <picture>
-      <source media="(min-width: 768px)" srcset="img/pc-last.webp" width="1672" height="941">
-      <img src="img/sp-last.webp" width="941" height="1672" loading="lazy" alt="GOOD TEMPERATURE. GOOD DAY. 心地よい温度と、心地よい一日を。">
-    </picture>
-    <a class="buy buy--last" href="https://store.example.com/kiri-bottle" aria-label="KIRI BOTTLEを購入する"></a>
+    <div class="sec__in"><div class="sec__px">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/pc-last.webp" width="1672" height="941">
+        <img src="img/sp-last.webp" width="941" height="1672" loading="lazy" alt="GOOD TEMPERATURE. GOOD DAY. 心地よい温度と、心地よい一日を。">
+      </picture>
+      <a class="buy buy--last" href="https://store.example.com/kiri-bottle" aria-label="KIRI BOTTLEを購入する"></a>
+    </div></div>
   </section>
 
 </main>

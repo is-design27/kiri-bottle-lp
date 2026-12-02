@@ -1,19 +1,25 @@
-/* KIRI BOTTLE LP — デザイン画そのまま版 */
+/* KIRI BOTTLE LP — デザイン画そのまま版（v3：モーション追加） */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { background: #F1F1EF; }
 
 .lp { width: 100%; }
 
-/* 画像は幅100%・高さ自動、隙間なく積む */
-.sec { position: relative; margin: 0; line-height: 0; }
+/* 画像は幅100%・高さ自動、隙間なく積む。
+   セクションの高さは画像の高さそのもの（transform はレイアウトに影響しない）。
+   overflow: hidden で、拡大・パララックスではみ出した分を各セクション内で切り取る。 */
+.sec { position: relative; margin: 0; line-height: 0; overflow: hidden; }
+.sec__in, .sec__px { position: relative; }
 .sec picture, .sec img { display: block; width: 100%; height: auto; }
 
-/* 購入ボタン：描かれたボタンの上に透明リンクを重ねる（スマホ座標がデフォルト） */
+/* 購入ボタン：描かれたボタンの上に透明リンクを重ねる（スマホ座標がデフォルト）
+   .sec__px（画像と同じ大きさ）を基準に配置するので、拡大・パララックス時も
+   画像と一緒に動き、描かれたボタンとずれない。 */
 .buy {
   position: absolute;
   display: block;
   border-radius: 12px;
+  overflow: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 .buy:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
@@ -28,11 +34,52 @@ body { background: #F1F1EF; }
   .buy--last  { left: 6.5%; top: 57%;   width: 30.5%; height: 10%; }
 }
 
-/* スクロール時のふわり表示：script.js が画面外のセクションにだけ付与。
-   JSが動かなければ何も隠れない。 */
-.sec.is-pending { opacity: 0; transform: translateY(24px); }
-.sec.is-shown { opacity: 1; transform: none; transition: opacity .9s ease, transform .9s ease; }
+/* ===== モーション =====
+   .motion は <head> 内のスクリプトが付与（JS有効かつ reduced-motion でない時のみ）。
+   隠す指定はすべて .motion 配下なので、JS無効時は画像が常にそのまま見える。 */
 
+/* 1. FVの登場：opacity 0→1 ＋ scale 1.04→1（1.2秒 ease-out） */
+.motion .sec--fv .sec__in { opacity: 0; transform: scale(1.04); }
+.motion .sec--fv.is-in .sec__in {
+  opacity: 1; transform: none;
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+/* 2. スクロール連動の出現：opacity 0→1 ＋ 下から24px（0.9秒 ease-out）
+   is-pending は script.js が画面外のセクションにだけ付ける。 */
+.motion .sec.is-pending .sec__in { opacity: 0; transform: translate3d(0, 24px, 0); }
+.motion .sec.is-shown .sec__in {
+  opacity: 1; transform: none;
+  transition: opacity .9s ease-out, transform .9s ease-out;
+}
+
+/* 3. パララックス：画像レイヤーを1.06倍にして上下3%ずつ余白を作り、
+   script.js がその余白の範囲内（最大10px）で上下にずらす。 */
+.motion .sec__px {
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: transform;
+}
+
+/* 4. 購入ボタンのホバー：ごく薄い白い光沢が一度流れる */
+@media (hover: hover) {
+  .motion .buy::after {
+    content: "";
+    position: absolute; top: 0; bottom: 0; left: 0;
+    width: 60%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.16) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .motion .buy:hover::after {
+    transform: translateX(200%);
+    transition: transform .9s ease-out;
+  }
+}
+
+/* 5. 動きを減らす設定では全ての動きを止める（途中で設定が変わった場合の保険） */
 @media (prefers-reduced-motion: reduce) {
-  .sec.is-pending { opacity: 1; transform: none; }
+  .motion .sec__in, .motion .sec__px {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .motion .buy::after { display: none; }
 }
