@@ -1,0 +1,626 @@
+/* =========================================================
+   KIRI BOTTLE LP
+   Monotone base / product colors as the only accent
+   ========================================================= */
+
+:root {
+  --black: #111111;
+  --white: #FFFFFF;
+  --gray: #F1F1EF;
+  --line: #DCDBD7;
+  --muted: #5C5C5A;
+
+  --hot: #E0782F;       /* BENEFIT 6 下線 */
+  --cold: #6E8496;      /* BENEFIT 12 下線 */
+  --star: #F2B705;      /* REVIEW 星 */
+  --cta-sp: #8A6B4A;    /* スマホCTA（ベージュ系の茶） */
+
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- product colors ---------- */
+.c-sand   { --body: #CDBBA0; --cap: #BEA988; --logo: #8C7A5F; }
+.c-ash    { --body: #2B2B2B; --cap: #1F1F1F; --logo: #8A8A88; }
+.c-fog    { --body: #E9E8E3; --cap: #DAD8D2; --logo: #9E9C96; }
+.c-forest { --body: #3F5244; --cap: #33443A; --logo: #A9B7AB; }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--gray);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: .02em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; }
+svg { display: block; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section { padding: 160px 0; }
+
+.h2 {
+  font-size: clamp(26px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+.h3 {
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.body {
+  font-size: 15px;
+  color: var(--muted);
+}
+.big-num {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+/* ---------- button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 44px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  transition: opacity .3s;
+}
+.btn:hover { opacity: .85; }
+.btn:focus-visible,
+.color__item:focus-visible,
+.dot-btn:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
+/* ---------- bottle ---------- */
+.bottle { width: auto; overflow: visible; }
+
+/* ---------- FV ---------- */
+.fv {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 100px 0 80px;
+}
+.fv__bg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(180px, 36vw, 560px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: rgba(17, 17, 17, .045);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.fv__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 40px;
+}
+.fv__title {
+  font-size: clamp(38px, 5.6vw, 76px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.fv__lead { margin-top: 36px; font-size: 16px; color: var(--muted); }
+.fv__lead span { display: block; }
+.fv__buy { margin-top: 48px; }
+.fv__name {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.fv__ml { margin-left: .4em; }
+.fv__price {
+  margin-top: 4px;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.fv__ship { font-size: 13px; color: var(--muted); }
+.fv__buy .btn { margin-top: 24px; }
+.fv__visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.fv__bottle { height: min(72vh, 620px); }
+.fv__shadow {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: 46%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .14), transparent);
+  z-index: -1;
+}
+
+/* ---------- BENEFIT ---------- */
+.benefit { background: var(--white); }
+.benefit__head { max-width: 760px; }
+.benefit__head .body { margin-top: 24px; }
+.benefit__temps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 96px;
+}
+.temp { border-top: 1px solid var(--line); padding-top: 28px; }
+.temp__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.temp__value { display: flex; align-items: flex-end; gap: 8px; }
+.temp__num {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(120px, 20vw, 260px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.06em;
+  padding-bottom: 10px;
+  border-bottom: 10px solid;
+}
+.temp__num--hot  { border-color: var(--hot); }
+.temp__num--cold { border-color: var(--cold); }
+.temp__unit {
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* ---------- FEATURE ---------- */
+.feature__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+}
+.feature__fig {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.feature__fig svg { width: 100%; height: 100%; }
+.feature__text { margin-top: 28px; }
+.feature__text .body { margin-top: 10px; }
+.feature__point { margin-top: 14px; font-size: 15px; font-weight: 700; }
+.feature__point .big-num { font-size: 40px; line-height: 1; margin: 0 2px; }
+.feature__weight { margin-top: 10px; display: flex; align-items: baseline; gap: 12px; }
+.feature__weight-label { font-size: 14px; font-weight: 700; }
+.feature__weight-value { font-size: 20px; font-weight: 700; }
+.big-num--xl { font-size: clamp(64px, 7vw, 96px); line-height: 1; margin: 0 2px; }
+
+/* ---------- VISUAL ---------- */
+.visual { padding-top: 0; }
+.visual__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.scene__img { width: 100%; height: auto; border-radius: 6px; }
+.scene__label {
+  margin-top: 18px;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.scene__caption { font-size: 14px; color: var(--muted); }
+
+/* ---------- DESIGN ---------- */
+.design { background: var(--white); }
+.design__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+.design__visual {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 36px;
+  padding: 60px 0;
+  background: var(--gray);
+  border-radius: 6px;
+}
+.design__bottle { height: clamp(260px, 34vw, 440px); }
+.design__text .body { margin-top: 20px; }
+.design__text .h2 + .body { margin-top: 32px; }
+
+/* ---------- COLOR ---------- */
+.color__title {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-align: center;
+}
+.color__title .big-num { font-size: 1.6em; }
+.color__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 80px;
+}
+.color__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.color__bottle { height: clamp(220px, 30vw, 400px); } /* 4本とも同縮尺・同じ高さ */
+.color__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid transparent;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  white-space: nowrap;
+  transition: border-color .3s;
+}
+.color__item[aria-pressed="true"] .color__label { border-bottom-color: var(--black); }
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--body);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+  flex: none;
+}
+
+/* ---------- DETAIL ---------- */
+.detail { background: var(--white); }
+.detail__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.spec {
+  padding: 36px 24px 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec dt { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .1em; }
+.spec dd {
+  margin-top: 8px;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans JP", sans-serif;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.spec--hero dd {
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+/* ---------- REVIEW ---------- */
+.review__inner {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 60px;
+}
+.review__stars { color: var(--star); font-size: 28px; letter-spacing: .12em; line-height: 1; }
+.review__score {
+  margin-top: 16px;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.review__list { margin-top: 48px; display: grid; gap: 16px; }
+.bubble {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 20px 28px;
+  background: var(--white);
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.bubble:nth-child(2) { margin-left: 40px; }
+.review__visual { display: flex; justify-content: center; }
+.review__bottle { height: clamp(320px, 44vw, 560px); }
+
+/* ---------- PRICE CTA ---------- */
+.price { background: var(--white); }
+.price__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+.price__visual {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+  background: var(--gray);
+  border-radius: 6px;
+}
+.price__bottle { height: clamp(300px, 36vw, 460px); }
+.price__name {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.price__ml {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(72px, 10vw, 136px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1;
+  margin-top: 8px;
+}
+.price__yen {
+  margin-top: 24px;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.price__ship, .price__colors { font-size: 14px; color: var(--muted); }
+.price__ship { margin-top: 4px; }
+.price__colors { margin-top: 20px; font-weight: 700; color: var(--black); }
+.price__dots { display: flex; gap: 12px; margin-top: 12px; }
+.dot-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color .3s;
+}
+.dot-btn .dot { width: 22px; height: 22px; }
+.dot-btn[aria-pressed="true"] { border-color: var(--black); }
+.price__info .btn { margin-top: 36px; }
+
+/* ---------- LAST VISUAL ---------- */
+.last {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.last__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.last__inner { position: relative; }
+.last__title {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(40px, 6.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.last__lead { margin-top: 24px; font-size: 16px; font-weight: 500; }
+.last__copy .btn { margin-top: 40px; }
+
+/* =========================================================
+   Motion（控えめ）
+   ========================================================= */
+.js [data-fv] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+}
+.js .fv__visual[data-fv] { transform: translateY(24px); transition-delay: .25s; }
+.js .fv__lead[data-fv] { transition-delay: .12s; }
+.js .fv__buy[data-fv] { transition-delay: .24s; }
+.js .is-loaded [data-fv] { opacity: 1; transform: none; }
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+.js-selected-bottle { transition: opacity .35s ease; }
+.js-selected-bottle.is-switching { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-fv], .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js-selected-bottle { transition: none; }
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 960px) {
+  .section { padding: 120px 0; }
+  .design__inner, .price__inner { gap: 48px; }
+  .review__inner { gap: 32px; }
+}
+
+/* =========================================================
+   Smartphone（〜767px / 430px幅で崩れない）
+   ========================================================= */
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  .container { padding: 0 20px; }
+  .section { padding: 96px 0; }
+  .body { font-size: 14px; }
+
+  /* CTA：スマホは茶色（ベージュ系） */
+  .btn {
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 20px;
+    background: var(--cta-sp);
+  }
+
+  /* FV：縦積み（コピー → ボトル → 価格・CTA の順） */
+  .fv { min-height: auto; padding: 72px 0 72px; }
+  .fv__bg { top: 34%; font-size: 52vw; }
+  .fv__inner { grid-template-columns: 1fr; gap: 0; }
+  .fv__copy { display: contents; }
+  .fv__title { order: 1; font-size: clamp(34px, 9.6vw, 44px); }
+  .fv__lead { order: 2; margin-top: 24px; font-size: 14px; }
+  .fv__visual { order: 3; margin-top: 40px; }
+  .fv__bottle { height: 58vh; max-height: 440px; min-height: 300px; }
+  .fv__buy { order: 4; margin-top: 40px; text-align: center; }
+  .fv__price { font-size: 30px; }
+
+  /* BENEFIT */
+  .benefit__temps { gap: 20px; margin-top: 56px; }
+  .temp { padding-top: 20px; }
+  .temp__label { font-size: 12px; }
+  .temp__value { gap: 4px; }
+  .temp__num { font-size: clamp(80px, 24vw, 112px); border-bottom-width: 7px; padding-bottom: 6px; }
+  .temp__unit { font-size: 16px; margin-bottom: 14px; }
+
+  /* FEATURE：項目内 写真（SVG）左＋テキスト右 */
+  .feature__list { grid-template-columns: 1fr; gap: 40px; }
+  .feature__item {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .feature__text { margin-top: 0; }
+  .feature__text .h3 { font-size: 17px; }
+  .feature__point { margin-top: 8px; font-size: 13px; }
+  .feature__point .big-num { font-size: 28px; }
+  .feature__text .body { font-size: 13px; line-height: 1.8; }
+  .feature__weight { gap: 8px; }
+  .feature__weight-value { font-size: 16px; }
+  .big-num--xl { font-size: 52px; }
+
+  /* VISUAL */
+  .visual__grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .scene__label { margin-top: 12px; font-size: 12px; }
+  .scene__caption { font-size: 13px; }
+
+  /* DESIGN */
+  .design__inner { grid-template-columns: 1fr; gap: 40px; }
+  .design__visual { padding: 40px 0; gap: 24px; }
+  .design__bottle { height: 280px; }
+  .design__text .h2 + .body { margin-top: 24px; }
+
+  /* COLOR：4本同縮尺・同じ高さ */
+  .color__row { gap: 8px; margin-top: 48px; }
+  .color__bottle { height: clamp(150px, 46vw, 200px); }
+  .color__label {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  /* DETAIL */
+  .detail__grid { grid-template-columns: 1fr 1fr; }
+  .spec { padding: 24px 12px 28px 0; }
+  .spec--wide { grid-column: 1 / -1; }
+  .spec dd { font-size: 22px; }
+  .spec--hero dd { font-size: clamp(38px, 11vw, 56px); }
+
+  /* REVIEW：テキスト → ボトル */
+  .review__inner { grid-template-columns: 1fr; }
+  .review__list { margin-top: 32px; }
+  .bubble { padding: 16px 20px; font-size: 14px; }
+  .bubble:nth-child(2) { margin-left: 20px; }
+  .review__bottle { height: 340px; }
+
+  /* PRICE CTA */
+  .price__inner { grid-template-columns: 1fr; gap: 36px; }
+  .price__visual { padding: 40px 0; }
+  .price__bottle { height: 300px; }
+  .price__info { text-align: center; }
+  .price__dots { justify-content: center; }
+  .price__yen { font-size: 30px; }
+
+  /* LAST VISUAL：コピー → ビジュアル */
+  .last { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 96px; }
+  .last__inner { order: 1; }
+  .last__img { order: 2; position: relative; inset: auto; height: 420px; margin-top: 48px; }
+  .last__title { font-size: clamp(36px, 11vw, 48px); }
+  .last__lead { font-size: 14px; }
+}
