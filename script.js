@@ -112,7 +112,7 @@
      ずらし量は「最大10px」かつ「余白 − 1px」を超えないようにし、継ぎ目に隙間を出さない。 */
   var layers = sections.map(function (sec) {
     return { sec: sec, px: sec.querySelector('.sec__px'), last: null };
-  }).filter(function (l) { return l.px; });
+  }).filter(function (l) { return l.px && !l.sec.classList.contains('sec--visual'); });
 
   var MAX_SHIFT = 10;
   var SCALE = 1.06;

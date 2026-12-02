@@ -111,6 +111,13 @@ body { background: #F1F1EF; }
   will-change: transform;
 }
 
+/* VISUALは写真の被写体（ボトルの蓋）が端まで届いているため、拡大・パララックスで
+   見切れないよう対象外にする（script.js 側でもレイヤーから除外）。 */
+.motion .sec--visual .sec__px {
+  transform: none;
+  will-change: auto;
+}
+
 /* 4. 購入ボタンのホバー：ごく薄い白い光沢が一度流れる */
 @media (hover: hover) {
   .motion .buy::after {
