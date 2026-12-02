@@ -1,6 +1,67 @@
 /* KIRI BOTTLE LP — モーション（v3）
    1. FVの登場  2. スクロール連動の出現  3. ゆるやかなパララックス
    <html> に .motion が付いている時だけ動く（JS無効・reduced-motion では何もしない）。 */
+
+/* ---- PRICE カラー切替（v4） ----
+   モーションの有無に関係なく動かすため、モーション用とは別の即時関数にしている。
+   画像（img/source）と枠線・購入リンクだけを書き換え、.sec__in / .sec__px の
+   transform・opacity（出現アニメーション・パララックス）には触れない。 */
+(function () {
+  'use strict';
+  var pic = document.querySelector('.price-pic');
+  if (!pic) return;
+  var img = pic.querySelector('img');
+  var source = pic.querySelector('source');
+  var sec = pic.closest('.sec');
+  var buy = sec.querySelector('.buy--price');
+  var buttons = Array.prototype.slice.call(sec.querySelectorAll('.swatch'));
+  var BUY_URL = 'https://store.example.com/kiri-bottle';
+  var COLORS = {
+    sand:  { pc: 'img/pc-price.webp',       sp: 'img/sp-price.webp',       name: 'SAND BEIGE' },
+    black: { pc: 'img/pc-price-black.webp', sp: 'img/sp-price-black.webp', name: 'ASH BLACK' },
+    white: { pc: 'img/pc-price-white.webp', sp: 'img/sp-price-white.webp', name: 'FOG WHITE' },
+    green: { pc: 'img/pc-price-green.webp', sp: 'img/sp-price-green.webp', name: 'FOREST GREEN' }
+  };
+  var baseAlt = img.alt.replace(/（表示中のカラー：.*?）$/, '');
+  var current = 'sand';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function select(color) {
+    var c = COLORS[color];
+    if (!c) return;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-color') === color ? 'true' : 'false');
+    });
+    buy.href = BUY_URL + '?color=' + color;
+    if (color === current) return;
+    current = color;
+    source.srcset = c.pc;
+    img.src = c.sp;
+    img.alt = baseAlt + '（表示中のカラー：' + c.name + '）';
+    if (!(reduce && reduce.matches)) {
+      // アニメーションを毎回最初から再生する
+      img.classList.remove('is-swapping');
+      void img.offsetWidth;
+      img.classList.add('is-swapping');
+    }
+  }
+
+  img.addEventListener('animationend', function () { img.classList.remove('is-swapping'); });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { select(b.getAttribute('data-color')); });
+  });
+
+  // 切替用6画像をページ読み込み後にプリロード
+  function preload() {
+    Object.keys(COLORS).forEach(function (k) {
+      if (k === 'sand') return;
+      [COLORS[k].pc, COLORS[k].sp].forEach(function (src) { var i = new Image(); i.src = src; });
+    });
+  }
+  if (document.readyState === 'complete') preload();
+  else window.addEventListener('load', preload);
+})();
+
 (function () {
   'use strict';
   var root = document.documentElement;

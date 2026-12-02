@@ -34,6 +34,56 @@ body { background: #F1F1EF; }
   .buy--last  { left: 6.5%; top: 57%;   width: 30.5%; height: 10%; }
 }
 
+/* ===== PRICE カラー切替（v4） =====
+   画像内のドットの上に透明ボタンを重ねる。座標は画像（.sec__px）基準の%。
+   PC用・SP用のボタン群をメディアクエリで出し分ける（SPがデフォルト）。 */
+.swatches--pc { display: none; }
+.swatch {
+  position: absolute;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 選択中の枠線：ドットより少し大きい円（2px #111）。--d はドット直径（画像幅比） */
+.swatch::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--d) * 100% / var(--bw) + 10px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #111;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .2s ease-out;
+  pointer-events: none;
+}
+.swatch[aria-pressed="true"]::before { opacity: 1; }
+.swatch:focus-visible { outline: 2px solid #111; outline-offset: 2px; border-radius: 6px; }
+
+/* SP（767px以下）：ドット中心 cy=66.5%・直径8.6% → ボタン w=11% / h=7.3% */
+.swatches--sp .swatch { top: 65.3%; width: 11%; height: 7.3%; --d: 8.6; --bw: 11; }
+.swatches--sp .swatch--sand  { left: 6.4%; }
+.swatches--sp .swatch--black { left: 18.4%; }
+.swatches--sp .swatch--white { left: 30.6%; }
+.swatches--sp .swatch--green { left: 43.0%; }
+
+/* PC（768px以上）：ドット中心 cy=62.8%・直径3.4% → ボタン w=5% / h=8.9% */
+.swatches--pc .swatch { top: 57.4%; width: 5%; height: 8.9%; --d: 3.4; --bw: 5; }
+.swatches--pc .swatch--sand  { left: 21.4%; }
+.swatches--pc .swatch--black { left: 26.1%; }
+.swatches--pc .swatch--white { left: 30.3%; }
+.swatches--pc .swatch--green { left: 35.9%; }
+
+@media (min-width: 768px) {
+  .swatches--sp { display: none; }
+  .swatches--pc { display: block; }
+}
+
+/* 切替時のクロスフェード（画像要素だけに掛けるので、セクションの出現・パララックスとは別レイヤー） */
+@keyframes price-fade { from { opacity: .3; } to { opacity: 1; } }
+.price-pic img.is-swapping { animation: price-fade .25s ease-out; }
+
 /* ===== モーション =====
    .motion は <head> 内のスクリプトが付与（JS有効かつ reduced-motion でない時のみ）。
    隠す指定はすべて .motion 配下なので、JS無効時は画像が常にそのまま見える。 */
@@ -82,4 +132,6 @@ body { background: #F1F1EF; }
     opacity: 1 !important; transform: none !important; transition: none !important;
   }
   .motion .buy::after { display: none; }
+  .price-pic img.is-swapping { animation: none; }
+  .swatch::before { transition: none; }
 }

@@ -100,11 +100,24 @@
 
   <section class="sec" data-reveal>
     <div class="sec__in"><div class="sec__px">
-      <picture>
+      <picture class="price-pic">
         <source media="(min-width: 768px)" srcset="img/pc-price.webp" width="1672" height="941">
-        <img src="img/sp-price.webp" width="941" height="1672" loading="lazy" alt="KIRI BOTTLE 500ml ¥4,980 送料無料 全4色">
+        <img src="img/sp-price.webp" width="1024" height="1536" loading="lazy" alt="KIRI BOTTLE 500ml ¥4,980 送料無料 全4色（表示中のカラー：SAND BEIGE）">
       </picture>
-      <a class="buy buy--price" href="https://store.example.com/kiri-bottle" aria-label="カラーを選んで購入する"></a>
+      <!-- カラー切替：画像内のドットの上に透明ボタンを重ねる（PC用・SP用でボタン群を分ける） -->
+      <div class="swatches swatches--pc" role="group" aria-label="カラーを選ぶ">
+        <button type="button" class="swatch swatch--sand"  data-color="sand"  aria-label="SAND BEIGE" aria-pressed="true"></button>
+        <button type="button" class="swatch swatch--black" data-color="black" aria-label="ASH BLACK" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch--white" data-color="white" aria-label="FOG WHITE" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch--green" data-color="green" aria-label="FOREST GREEN" aria-pressed="false"></button>
+      </div>
+      <div class="swatches swatches--sp" role="group" aria-label="カラーを選ぶ">
+        <button type="button" class="swatch swatch--sand"  data-color="sand"  aria-label="SAND BEIGE" aria-pressed="true"></button>
+        <button type="button" class="swatch swatch--black" data-color="black" aria-label="ASH BLACK" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch--white" data-color="white" aria-label="FOG WHITE" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch--green" data-color="green" aria-label="FOREST GREEN" aria-pressed="false"></button>
+      </div>
+      <a class="buy buy--price" href="https://store.example.com/kiri-bottle?color=sand" aria-label="カラーを選んで購入する"></a>
     </div></div>
   </section>
 
