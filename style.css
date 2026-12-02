@@ -9,6 +9,7 @@ body { background: #F1F1EF; }
    セクションの高さは画像の高さそのもの（transform はレイアウトに影響しない）。
    overflow: hidden で、拡大・パララックスではみ出した分を各セクション内で切り取る。 */
 .sec { position: relative; margin: 0 0 112px; line-height: 0; overflow: hidden; }
+@media (max-width: 767px) { .sec { margin-left: 20px; margin-right: 20px; } }
 @media (min-width: 768px) { .sec { margin-bottom: 176px; } }
 .sec__in, .sec__px { position: relative; }
 .sec picture, .sec img { display: block; width: 100%; height: auto; }
