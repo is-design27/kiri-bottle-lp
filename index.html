@@ -5,372 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KIRI BOTTLE｜真空断熱ステンレスボトル 500ml</title>
   <meta name="description" content="朝入れたコーヒーを午後まで温かく。冷たい水は、夕方まで冷たいまま。毎日の「ちょうどいい」を持ち歩く真空断熱ボトル。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
 <body>
+<main class="lp">
 
-<!-- ボトルのSVG定義（色は CSS 変数 --body / --cap / --logo で切替） -->
-<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="matte" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity=".16"/>
-      <stop offset=".16" stop-color="#fff" stop-opacity=".16"/>
-      <stop offset=".34" stop-color="#fff" stop-opacity=".05"/>
-      <stop offset=".7" stop-color="#000" stop-opacity=".03"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".2"/>
-    </linearGradient>
-    <linearGradient id="capTop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".06"/>
-    </linearGradient>
-    <symbol id="bottle" viewBox="0 0 120 360">
-      <!-- body -->
-      <path d="M14 104 Q14 84 34 82 H86 Q106 84 106 104 V334 Q106 356 84 356 H36 Q14 356 14 334 Z" style="fill:var(--body)"/>
-      <path d="M14 104 Q14 84 34 82 H86 Q106 84 106 104 V334 Q106 356 84 356 H36 Q14 356 14 334 Z" fill="url(#matte)"/>
-      <!-- neck ring -->
-      <rect x="24" y="72" width="72" height="12" rx="3" style="fill:var(--cap)"/>
-      <rect x="24" y="72" width="72" height="12" rx="3" fill="url(#matte)"/>
-      <!-- cap -->
-      <rect x="22" y="8" width="76" height="62" rx="14" style="fill:var(--cap)"/>
-      <rect x="22" y="8" width="76" height="62" rx="14" fill="url(#matte)"/>
-      <rect x="22" y="8" width="76" height="62" rx="14" fill="url(#capTop)"/>
-      <!-- seams -->
-      <line x1="24" y1="70.5" x2="96" y2="70.5" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/>
-      <line x1="16" y1="83.5" x2="104" y2="83.5" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
-      <!-- logo -->
-      <text x="60" y="214" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="4.5" style="fill:var(--logo)">KIRI</text>
-    </symbol>
-  </defs>
-</svg>
-
-<main>
-
-  <!-- ===== FV ===== -->
-  <section class="fv" id="top">
-    <p class="fv__bg" aria-hidden="true">KIRI</p>
-    <div class="container fv__inner">
-      <div class="fv__copy">
-        <h1 class="fv__title" data-fv>温度まで、<br>持ち歩こう。</h1>
-        <p class="fv__lead" data-fv>
-          <span>朝入れたコーヒーを午後まで温かく。</span>
-          <span>冷たい水は、夕方まで冷たいまま。</span>
-          <span>毎日の「ちょうどいい」を持ち歩く真空断熱ボトル。</span>
-        </p>
-        <div class="fv__buy" data-fv>
-          <p class="fv__name">KIRI BOTTLE <span class="fv__ml">500ml</span></p>
-          <p class="fv__price">¥4,980</p>
-          <p class="fv__ship">送料無料</p>
-          <!-- 購入リンクは ONLINE STORE 想定のプレースホルダ -->
-          <a class="btn" href="https://store.example.com/kiri-bottle">ONLINE STOREで購入する</a>
-        </div>
-      </div>
-      <div class="fv__visual" data-fv>
-        <svg class="bottle fv__bottle c-sand" viewBox="0 0 120 360" role="img" aria-label="KIRI BOTTLE"><use href="#bottle"/></svg>
-        <span class="fv__shadow" aria-hidden="true"></span>
-      </div>
-    </div>
+  <section class="sec sec--fv">
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-fv.webp" width="1672" height="941">
+      <img src="img/sp-fv.webp" width="941" height="1672" fetchpriority="high" alt="温度まで、持ち歩こう。朝入れたコーヒーを午後まで温かく。冷たい水は、夕方まで冷たいまま。KIRI BOTTLE 500ml ¥4,980 送料無料">
+    </picture>
+    <a class="buy buy--fv" href="https://store.example.com/kiri-bottle" aria-label="ONLINE STOREで購入する"></a>
   </section>
 
-  <!-- ===== BENEFIT ===== -->
-  <section class="section benefit">
-    <div class="container">
-      <div class="benefit__head" data-reveal>
-        <h2 class="h2">朝から夜まで、飲み頃がつづく。</h2>
-        <p class="body">真空二重構造によって外気の影響を抑え、飲み物の温度を長時間キープ。</p>
-      </div>
-      <div class="benefit__temps">
-        <p class="temp" data-reveal>
-          <span class="temp__label">HOT</span>
-          <span class="temp__value"><span class="temp__num temp__num--hot">6</span><span class="temp__unit">時間</span></span>
-        </p>
-        <p class="temp" data-reveal>
-          <span class="temp__label">COLD</span>
-          <span class="temp__value"><span class="temp__num temp__num--cold">12</span><span class="temp__unit">時間</span></span>
-        </p>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-benefit.webp" width="1672" height="941">
+      <img src="img/sp-benefit.webp" width="941" height="1672" loading="lazy" alt="朝から夜まで、飲み頃がつづく。真空二重構造で温度を長時間キープ。HOT 6時間・COLD 12時間">
+    </picture>
   </section>
 
-  <!-- ===== FEATURE 01–03 ===== -->
-  <section class="section feature">
-    <div class="container feature__list">
-
-      <article class="feature__item" data-reveal>
-        <div class="feature__fig">
-          <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-            <rect width="240" height="240" fill="#E6E5E1"/>
-            <circle cx="120" cy="120" r="92" fill="#CDBBA0"/>
-            <circle cx="120" cy="120" r="92" fill="url(#matte)"/>
-            <circle cx="120" cy="120" r="74" fill="#BDAA8D"/>
-            <circle cx="120" cy="120" r="66" fill="#2B2B2A"/>
-            <circle cx="120" cy="120" r="66" fill="none" stroke="#9B9B97" stroke-width="2"/>
-            <g fill="#F7F8F8" fill-opacity=".92" stroke="#D3D8DA" stroke-width="1.5">
-              <rect x="82" y="86" width="34" height="34" rx="6" transform="rotate(-12 99 103)"/>
-              <rect x="122" y="92" width="32" height="32" rx="6" transform="rotate(14 138 108)"/>
-              <rect x="96" y="126" width="33" height="33" rx="6" transform="rotate(6 112 142)"/>
-              <rect x="134" y="132" width="26" height="26" rx="5" transform="rotate(-20 147 145)"/>
-            </g>
-          </svg>
-        </div>
-        <div class="feature__text">
-          <h3 class="h3">氷が、すっと入る。</h3>
-          <p class="feature__point">口径<span class="big-num">54</span>mmのワイドマウス。</p>
-          <p class="body">家庭用の氷も入れやすく、内部までスポンジが届くため毎日のお手入れも簡単です。</p>
-        </div>
-      </article>
-
-      <article class="feature__item" data-reveal>
-        <div class="feature__fig">
-          <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-            <rect width="240" height="240" fill="#E6E5E1"/>
-            <g class="c-ash">
-              <rect x="74" y="34" width="92" height="58" rx="14" style="fill:var(--cap)"/>
-              <rect x="74" y="34" width="92" height="58" rx="14" fill="url(#matte)"/>
-              <rect x="80" y="92" width="80" height="10" rx="2" fill="#3A3A3A"/>
-              <g stroke="#555" stroke-width="1.2">
-                <line x1="82" y1="95" x2="158" y2="95"/>
-                <line x1="82" y1="99" x2="158" y2="99"/>
-              </g>
-              <ellipse cx="120" cy="124" rx="40" ry="7" fill="none" stroke="#A9B4B7" stroke-width="5"/>
-              <path d="M62 170 Q62 150 82 148 H158 Q178 150 178 170 V240 H62 Z" style="fill:var(--body)"/>
-              <path d="M62 170 Q62 150 82 148 H158 Q178 150 178 170 V240 H62 Z" fill="url(#matte)"/>
-              <rect x="84" y="140" width="72" height="12" rx="3" fill="#2E2E2E"/>
-            </g>
-          </svg>
-        </div>
-        <div class="feature__text">
-          <h3 class="h3">バッグに入れても、漏れにくい。</h3>
-          <p class="feature__point">シリコンパッキン＋スクリューキャップによる密閉設計。</p>
-          <p class="body">通勤や旅行でも安心して持ち運べます。</p>
-        </div>
-      </article>
-
-      <article class="feature__item" data-reveal>
-        <div class="feature__fig">
-          <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-            <rect width="240" height="240" fill="#E6E5E1"/>
-            <rect x="40" y="206" width="160" height="12" rx="6" fill="#CFCDC7"/>
-            <use href="#bottle" class="c-fog" x="86" y="28" width="68" height="180"/>
-          </svg>
-        </div>
-        <div class="feature__text">
-          <h3 class="h3">毎日持つから、軽く。</h3>
-          <p class="feature__weight"><span class="feature__weight-label">重量</span> <span class="feature__weight-value">約<span class="big-num big-num--xl">260</span>g</span></p>
-          <p class="body">余計なパーツを減らしたシンプル設計。</p>
-        </div>
-      </article>
-
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-feature.webp" width="1672" height="941">
+      <img src="img/sp-feature.webp" width="941" height="1672" loading="lazy" alt="氷が、すっと入る（口径54mmワイドマウス）。バッグに入れても、漏れにくい（密閉設計）。毎日持つから、軽く（約260g）。">
+    </picture>
   </section>
 
-  <!-- ===== VISUAL SECTION ===== -->
-  <section class="section visual">
-    <div class="container">
-      <ul class="visual__grid">
-        <li class="scene" data-reveal>
-          <svg class="scene__img" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
-            <rect width="400" height="500" fill="#E4E3DF"/>
-            <rect x="0" y="372" width="400" height="128" fill="#D3D0C9"/>
-            <rect x="0" y="372" width="400" height="5" fill="#C4C0B8"/>
-            <rect x="54" y="226" width="196" height="132" rx="6" fill="#2C2C2C"/>
-            <rect x="62" y="234" width="180" height="116" rx="2" fill="#3B3D40"/>
-            <path d="M36 358 H268 L262 372 H42 Z" fill="#BAB7B0"/>
-            <rect x="200" y="380" width="70" height="8" rx="4" fill="#C1BDB5"/>
-            <use href="#bottle" class="c-sand" x="292" y="192" width="62" height="186"/>
-          </svg>
-          <p class="scene__label">DESK</p>
-          <p class="scene__caption">仕事中のコーヒーに。</p>
-        </li>
-        <li class="scene" data-reveal>
-          <svg class="scene__img" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
-            <rect width="400" height="500" fill="#E8E9E5"/>
-            <circle cx="300" cy="118" r="38" fill="#F5F5F2"/>
-            <path d="M0 330 L110 190 L190 290 L260 220 L400 350 V500 H0 Z" fill="#CBD0C8"/>
-            <path d="M0 380 L90 300 L170 360 L300 290 L400 360 V500 H0 Z" fill="#B6BDB3"/>
-            <rect x="0" y="414" width="400" height="86" fill="#A8AFA4"/>
-            <ellipse cx="96" cy="418" rx="46" ry="14" fill="#979E94"/>
-            <use href="#bottle" class="c-forest" x="178" y="232" width="62" height="186"/>
-          </svg>
-          <p class="scene__label">OUTDOOR</p>
-          <p class="scene__caption">休日のアウトドアに。</p>
-        </li>
-        <li class="scene" data-reveal>
-          <svg class="scene__img" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
-            <rect width="400" height="500" fill="#E2E2E0"/>
-            <rect x="0" y="0" width="400" height="22" fill="#D6D6D3"/>
-            <rect x="0" y="404" width="400" height="96" fill="#BDBDBA"/>
-            <rect x="40" y="374" width="210" height="10" rx="5" fill="#8F8F8D"/>
-            <rect x="56" y="344" width="22" height="70" rx="5" fill="#2E2E2E"/>
-            <rect x="80" y="354" width="14" height="50" rx="4" fill="#3A3A3A"/>
-            <rect x="212" y="344" width="22" height="70" rx="5" fill="#2E2E2E"/>
-            <rect x="196" y="354" width="14" height="50" rx="4" fill="#3A3A3A"/>
-            <use href="#bottle" class="c-ash" x="286" y="222" width="62" height="186"/>
-          </svg>
-          <p class="scene__label">GYM</p>
-          <p class="scene__caption">トレーニングのお供に。</p>
-        </li>
-        <li class="scene" data-reveal>
-          <svg class="scene__img" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
-            <rect width="400" height="500" fill="#EBE9E4"/>
-            <rect x="0" y="412" width="400" height="88" fill="#D8D4CC"/>
-            <rect x="120" y="150" width="70" height="14" rx="7" fill="none" stroke="#9E978B" stroke-width="8"/>
-            <rect x="64" y="186" width="182" height="222" rx="18" fill="#CEC7BB"/>
-            <rect x="64" y="186" width="182" height="222" rx="18" fill="url(#matte)"/>
-            <line x1="110" y1="200" x2="110" y2="394" stroke="#B9B1A3" stroke-width="4"/>
-            <line x1="200" y1="200" x2="200" y2="394" stroke="#B9B1A3" stroke-width="4"/>
-            <rect x="138" y="164" width="34" height="24" fill="#9E978B"/>
-            <circle cx="92" cy="414" r="8" fill="#5A5650"/>
-            <circle cx="218" cy="414" r="8" fill="#5A5650"/>
-            <use href="#bottle" class="c-fog" x="274" y="232" width="62" height="186"/>
-          </svg>
-          <p class="scene__label">TRAVEL</p>
-          <p class="scene__caption">旅行にも。</p>
-        </li>
-      </ul>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-visual.webp" width="1672" height="941">
+      <img src="img/sp-visual.webp" width="941" height="1672" loading="lazy" alt="DESK 仕事中のコーヒーに。OUTDOOR 休日のアウトドアに。GYM トレーニングのお供に。TRAVEL 旅行にも。">
+    </picture>
   </section>
 
-  <!-- ===== DESIGN ===== -->
-  <section class="section design">
-    <div class="container design__inner">
-      <div class="design__visual" data-reveal>
-        <svg class="bottle design__bottle c-ash" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-        <svg class="bottle design__bottle c-fog" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-      </div>
-      <div class="design__text" data-reveal>
-        <h2 class="h2">道具ではなく、<br>暮らしの一部になるデザイン。</h2>
-        <p class="body">凹凸や装飾を極力なくしたミニマルな形状。</p>
-        <p class="body">手に馴染みやすい直径と、バッグにも収まりやすい500mlサイズに仕上げました。</p>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-design.webp" width="1672" height="941">
+      <img src="img/sp-design.webp" width="941" height="1672" loading="lazy" alt="道具ではなく、暮らしの一部になるデザイン。凹凸や装飾をなくしたミニマルな形状の500mlサイズ。">
+    </picture>
   </section>
 
-  <!-- ===== COLOR ===== -->
-  <section class="section color" id="color">
-    <div class="container">
-      <h2 class="color__title" data-reveal><span class="big-num">4</span> COLORS</h2>
-      <div class="color__row" role="group" data-reveal>
-        <button type="button" class="color__item" data-color="sand" aria-pressed="true">
-          <svg class="bottle color__bottle c-sand" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-          <span class="color__label"><span class="dot c-sand" aria-hidden="true"></span>SAND BEIGE</span>
-        </button>
-        <button type="button" class="color__item" data-color="ash" aria-pressed="false">
-          <svg class="bottle color__bottle c-ash" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-          <span class="color__label"><span class="dot c-ash" aria-hidden="true"></span>ASH BLACK</span>
-        </button>
-        <button type="button" class="color__item" data-color="fog" aria-pressed="false">
-          <svg class="bottle color__bottle c-fog" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-          <span class="color__label"><span class="dot c-fog" aria-hidden="true"></span>FOG WHITE</span>
-        </button>
-        <button type="button" class="color__item" data-color="forest" aria-pressed="false">
-          <svg class="bottle color__bottle c-forest" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-          <span class="color__label"><span class="dot c-forest" aria-hidden="true"></span>FOREST GREEN</span>
-        </button>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-color.webp" width="1672" height="941">
+      <img src="img/sp-color.webp" width="941" height="1672" loading="lazy" alt="4 COLORS：SAND BEIGE、ASH BLACK、FOG WHITE、FOREST GREEN">
+    </picture>
   </section>
 
-  <!-- ===== DETAIL ===== -->
-  <section class="section detail">
-    <div class="container">
-      <dl class="detail__grid" data-reveal>
-        <div class="spec spec--hero"><dt>容量</dt><dd>500ml</dd></div>
-        <div class="spec spec--hero"><dt>重量</dt><dd>約260g</dd></div>
-        <div class="spec spec--wide"><dt>サイズ</dt><dd>φ70 × H215mm</dd></div>
-        <div class="spec"><dt>材質</dt><dd>ステンレス鋼</dd></div>
-        <div class="spec"><dt>保温効力</dt><dd>6時間</dd></div>
-        <div class="spec"><dt>保冷効力</dt><dd>12時間</dd></div>
-      </dl>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-detail.webp" width="1672" height="941">
+      <img src="img/sp-detail.webp" width="941" height="1672" loading="lazy" alt="DETAIL：容量500ml、重量約260g、サイズφ70×H215mm、材質ステンレス鋼、保温効力6時間、保冷効力12時間">
+    </picture>
   </section>
 
-  <!-- ===== REVIEW ===== -->
-  <section class="section review">
-    <div class="container review__inner">
-      <div class="review__text" data-reveal>
-        <p class="review__stars">★★★★★</p>
-        <p class="review__score">4.8 / 5.0</p>
-        <ul class="review__list">
-          <li class="bubble">「仕事用にちょうどいいサイズ感。」</li>
-          <li class="bubble">「パーツが少なくて洗いやすい。」</li>
-          <li class="bubble">「マットな質感がお気に入りです。」</li>
-        </ul>
-      </div>
-      <div class="review__visual" data-reveal>
-        <svg class="bottle review__bottle c-sand" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-review.webp" width="1672" height="941">
+      <img src="img/sp-review.webp" width="941" height="1672" loading="lazy" alt="REVIEW 4.8 / 5.0「仕事用にちょうどいいサイズ感。」「パーツが少なくて洗いやすい。」「マットな質感がお気に入りです。」">
+    </picture>
   </section>
 
-  <!-- ===== PRICE CTA ===== -->
-  <section class="section price" id="price">
-    <div class="container price__inner">
-      <div class="price__visual" data-reveal>
-        <svg class="bottle price__bottle c-sand js-selected-bottle" viewBox="0 0 120 360" aria-hidden="true" focusable="false"><use href="#bottle"/></svg>
-      </div>
-      <div class="price__info" data-reveal>
-        <p class="price__name">KIRI BOTTLE</p>
-        <p class="price__ml">500ml</p>
-        <p class="price__yen">¥4,980</p>
-        <p class="price__ship">送料無料</p>
-        <p class="price__colors">全4色</p>
-        <div class="price__dots" role="group">
-          <button type="button" class="dot-btn" data-color="sand" aria-pressed="true" aria-label="SAND BEIGE"><span class="dot c-sand"></span></button>
-          <button type="button" class="dot-btn" data-color="ash" aria-pressed="false" aria-label="ASH BLACK"><span class="dot c-ash"></span></button>
-          <button type="button" class="dot-btn" data-color="fog" aria-pressed="false" aria-label="FOG WHITE"><span class="dot c-fog"></span></button>
-          <button type="button" class="dot-btn" data-color="forest" aria-pressed="false" aria-label="FOREST GREEN"><span class="dot c-forest"></span></button>
-        </div>
-        <!-- 購入リンクは ONLINE STORE 想定のプレースホルダ（選択色を ?color= で付与） -->
-        <a class="btn js-buy-color" href="https://store.example.com/kiri-bottle?color=sand-beige">カラーを選んで購入する</a>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-price.webp" width="1672" height="941">
+      <img src="img/sp-price.webp" width="941" height="1672" loading="lazy" alt="KIRI BOTTLE 500ml ¥4,980 送料無料 全4色">
+    </picture>
+    <a class="buy buy--price" href="https://store.example.com/kiri-bottle" aria-label="カラーを選んで購入する"></a>
   </section>
 
-  <!-- ===== LAST VISUAL ===== -->
-  <section class="last">
-    <svg class="last__img" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <rect width="1200" height="720" fill="#E3E2DE"/>
-      <g fill="#D5D4CF">
-        <rect x="0" y="380" width="120" height="340"/>
-        <rect x="130" y="300" width="90" height="420"/>
-        <rect x="230" y="420" width="140" height="300"/>
-        <rect x="380" y="340" width="80" height="380"/>
-        <rect x="470" y="460" width="150" height="260"/>
-        <rect x="980" y="360" width="100" height="360"/>
-        <rect x="1090" y="430" width="110" height="290"/>
-      </g>
-      <g fill="#CBCAC4">
-        <rect x="60" y="500" width="160" height="220"/>
-        <rect x="300" y="520" width="120" height="200"/>
-        <rect x="1030" y="520" width="170" height="200"/>
-      </g>
-      <rect x="0" y="660" width="1200" height="60" fill="#C2C0BA"/>
-      <!-- 人物の腕と手 -->
-      <path d="M770 720 L812 536 Q820 508 852 512 L930 524 Q956 532 950 560 L915 720 Z" fill="#2F2F2E"/>
-      <use href="#bottle" class="c-sand" x="770" y="70" width="150" height="450"/>
-      <g transform="translate(0 50)">
-      <path d="M752 350 Q750 318 786 316 L880 320 Q916 324 914 358 L910 430 Q906 470 862 472 L800 470 Q758 466 756 430 Z" fill="#CFAE95"/>
-      <g stroke="#B8957C" stroke-width="3" stroke-linecap="round" fill="none">
-        <path d="M770 352 Q840 346 906 356"/>
-        <path d="M768 386 Q840 380 908 390"/>
-        <path d="M770 420 Q840 414 906 424"/>
-      </g>
-      <path d="M742 344 Q726 380 750 410 Q770 400 772 372 Q770 350 742 344 Z" fill="#C6A48B"/>
-      </g>
-    </svg>
-    <div class="container last__inner">
-      <div class="last__copy" data-reveal>
-        <p class="last__title">GOOD TEMPERATURE.<br>GOOD DAY.</p>
-        <p class="last__lead">心地よい温度と、心地よい一日を。</p>
-        <!-- 購入リンクは ONLINE STORE 想定のプレースホルダ -->
-        <a class="btn" href="https://store.example.com/kiri-bottle">KIRI BOTTLEを購入する</a>
-      </div>
-    </div>
+  <section class="sec" data-reveal>
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/pc-last.webp" width="1672" height="941">
+      <img src="img/sp-last.webp" width="941" height="1672" loading="lazy" alt="GOOD TEMPERATURE. GOOD DAY. 心地よい温度と、心地よい一日を。">
+    </picture>
+    <a class="buy buy--last" href="https://store.example.com/kiri-bottle" aria-label="KIRI BOTTLEを購入する"></a>
   </section>
 
 </main>

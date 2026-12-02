@@ -1,95 +1,27 @@
-/* KIRI BOTTLE LP — 控えめなモーションとカラー切替のみ（外部ライブラリなし） */
+/* KIRI BOTTLE LP — スクロール時のふわり表示のみ。
+   画面外のセクションだけを一時的に隠し、近づいたら表示する。
+   このスクリプトが動かない環境では何も隠さない（画像は常に見える）。 */
 (function () {
   'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var COLORS = {
-    sand:   'sand-beige',
-    ash:    'ash-black',
-    fog:    'fog-white',
-    forest: 'forest-green'
-  };
-  var STORE_URL = 'https://store.example.com/kiri-bottle'; // ONLINE STORE 想定のプレースホルダ
+  var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  var vh = window.innerHeight || document.documentElement.clientHeight;
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- FV：読み込み時に静かに表示 ---------- */
-  function showFv() {
-    requestAnimationFrame(function () {
-      document.body.classList.add('is-loaded');
-    });
-  }
-
-  /* ---------- スクロールでふわりと表示 ---------- */
-  function setupReveal() {
-    var targets = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window) || reduceMotion) {
-      targets.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    targets.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ---------- カラー切替（COLOR と PRICE CTA を同期） ---------- */
-  function setupColor() {
-    var buttons = document.querySelectorAll('[data-color]');
-    var bottles = document.querySelectorAll('.js-selected-bottle');
-    var buyLinks = document.querySelectorAll('.js-buy-color');
-    var current = 'sand';
-
-    function applyBottleColor(color) {
-      bottles.forEach(function (svg) {
-        Object.keys(COLORS).forEach(function (key) { svg.classList.remove('c-' + key); });
-        svg.classList.add('c-' + color);
-      });
-    }
-
-    function select(color) {
-      if (!COLORS[color] || color === current) return;
-      current = color;
-
-      buttons.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.getAttribute('data-color') === color ? 'true' : 'false');
-      });
-      buyLinks.forEach(function (a) {
-        a.setAttribute('href', STORE_URL + '?color=' + COLORS[color]);
-      });
-
-      if (reduceMotion) {
-        applyBottleColor(color);
-        return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-shown');
+        entry.target.classList.remove('is-pending');
+        io.unobserve(entry.target);
       }
-      bottles.forEach(function (svg) { svg.classList.add('is-switching'); });
-      setTimeout(function () {
-        applyBottleColor(current); // 連続クリック時も最後に選んだ色を反映
-        bottles.forEach(function (svg) { svg.classList.remove('is-switching'); });
-      }, 350);
-    }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        select(btn.getAttribute('data-color'));
-      });
     });
-  }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
 
-  function init() {
-    showFv();
-    setupReveal();
-    setupColor();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  targets.forEach(function (el) {
+    if (el.getBoundingClientRect().top < vh) return; // 初期表示内は隠さない
+    el.classList.add('is-pending');
+    io.observe(el);
+  });
 })();
